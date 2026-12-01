@@ -6,7 +6,7 @@ const NavigationBar = () => {
   return (
     <nav className = "navbar">
       <div className="logo-container">
-        <img src="/src/logo.png" alt="Logo" className="logo" />
+        <img src="/logo.png" alt="Logo" className="logo" />
       </div>
       <ul className="nav-links">
         <li><NavLink exact="true" to="/">Home</NavLink></li>

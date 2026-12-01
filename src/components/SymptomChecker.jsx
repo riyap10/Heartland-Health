@@ -125,7 +125,7 @@ const SymptomChecker = () => {
         <div className="symptom-checker-container">
             <div className="top-section">
                 <div className="left-half">
-                    <img src="src/elderly.jpeg" alt="Elderly person" className="background-image" />
+                    <img src="/elderly.jpeg" alt="Elderly person" className="background-image" />
                     <div className="overlay-text">
                         <p>Tell us what's bothering</p>
                         <p className="emphasis">YOU</p>

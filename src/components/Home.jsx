@@ -34,21 +34,21 @@ const Home = () => {
       content: "Our innovative Symptom Checker allows you to describe your symptoms through voice input. Based on your description, we recommend appropriate specialists, ensuring you receive targeted medical advice quickly and efficiently.",
       link: "/symptom-checker",
       buttonText: "Try Now",
-      imgSrc: "src/stethoscope.png"
+      imgSrc: "/stethoscope.png"
     },
     {
       title: "Facility Finder",
       content: "Navigate healthcare options with ease using our Facility Finder. Specify your medical needs, distance preferences, and location to discover nearby healthcare facilities and specialists. We provide detailed information to help you make informed decisions about your healthcare.",
       link: "/facility-finder",
       buttonText: "Find Facilities",
-      imgSrc: "src/mapmarker.png"
+      imgSrc: "/mapmarker.png"
     },
     {
       title: "Resources",
       content: "Access a comprehensive range of resources tailored to rural healthcare challenges. From educational materials on preventive care to updates on local healthcare initiatives, we empower you with knowledge to make informed healthcare choices.",
       link: "/resources",
       buttonText: "Explore Resources",
-      imgSrc: "src/resources.png"
+      imgSrc: "/resources.png"
     }
   ];
 
@@ -71,24 +71,24 @@ const Home = () => {
           </Link>
         </div>
         <div className="image-section">
-          <img src="src/elderly1.jpeg" alt="Healthcare" />
+          <img src="/elderly1.jpeg" alt="Healthcare" />
         </div>
       </div>
       <div className="why-we-care-container">
         <h2>Why We Care</h2>
         <div className="cards-container">
           <div ref={(el) => cardsRef.current.push(el)} className="card">
-            <img src="src/disparity1.png" alt="Card 1" />
+            <img src="/disparity1.png" alt="Card 1" />
             <h3>Addressing Disparities</h3>
             <p>Rural areas often experience significant healthcare disparities, such as fewer healthcare providers, increased travel times to access care, and limited availability of specialized services. Enhancing rural healthcare access and equity ensures universal access to essential medical care, regardless of geographic location.</p>
           </div>
           <div ref={(el) => cardsRef.current.push(el)} className="card">
-            <img src="src/enhanced.png" alt="Card 2" />
+            <img src="/enhanced.png" alt="Card 2" />
             <h3>Enhancing Health Outcomes</h3>
             <p>Timely and appropriate medical care can significantly improve health outcomes. By facilitating easier access to healthcare facilities and specialists, we can help reduce the prevalence of untreated or poorly managed conditions.</p>
           </div>
           <div ref={(el) => cardsRef.current.push(el)} className="card">
-            <img src="src/community.png" alt="Card 3" />
+            <img src="/community.png" alt="Card 3" />
             <h3>Promoting Community Well-being</h3>
             <p>By ensuring that rural communities have access to necessary healthcare services, we contribute to the economic and social stability of these areas. Healthy individuals are more likely to contribute positively to their communities, fostering growth and resilience.</p>
           </div>

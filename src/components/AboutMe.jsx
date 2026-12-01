@@ -7,7 +7,7 @@ const AboutMe = () => {
       <h1 className="main-heading">More About Me</h1>
       <div className="about-me-content-wrapper">
         <div className="profile-picture">
-          <img src="src/riya.jpeg" alt="Me" />
+          <img src="/riya.jpeg" alt="Me" />
           <div className="basic-info">
             <p><strong>Name:</strong> Riya</p>
             <p><strong>School:</strong> Texas A&M University</p>

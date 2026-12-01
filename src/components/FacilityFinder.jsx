@@ -164,7 +164,7 @@ const FacilityFinder = () => {
               placeholder="Enter Zip Code"
             />
             <button onClick={handleSearch}>
-              <img src="src/search.png" alt="Search" />
+              <img src="/search.png" alt="Search" />
             </button>
           </div>
           <div className="filter-item">
