@@ -11,15 +11,13 @@ html, body {
   background-color: #f9f9f9;
 }
 
-/* Top section split into two halves */
 .top-section {
   display: flex;
-  flex-direction: row;
   width: 100%;
   height: 100vh;
+  
 }
 
-/* Two halves fill up the space */
 .left-half, .right-half {
   flex: 1;
   display: flex;
@@ -33,7 +31,6 @@ html, body {
   height: 100vh; 
 }
 
-/* Image with color overlay */
 .left-half::before {
   content: '';
   position: absolute;
@@ -41,7 +38,7 @@ html, body {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); 
+  background-color: rgba(0, 0, 0, 0.5); /* Black overlay with 50% opacity */
   z-index: 1;
 }
 
@@ -52,7 +49,6 @@ html, body {
   animation: fadeIn 2s ease-in-out forwards;
 }
 
-/* White text on top of image */
 .overlay-text {
   position: absolute;
   top: 50%;
@@ -61,6 +57,7 @@ html, body {
   color: white;
   text-align: center;
   z-index: 2; 
+  
 }
 
 .overlay-text p {
@@ -74,12 +71,11 @@ html, body {
   animation: fadeIn 2s ease-in-out forwards;
 }
 
-/* Text side */
 .right-half {
   background-color: #F2F0EF;
   flex-direction: column;
   padding: 20px;
-  height: 100vh; 
+  height: 100vh; /* Ensure the right-half is square */
 }
 
 .right-half p {
@@ -88,10 +84,9 @@ html, body {
   margin-bottom: 20px;
 }
 
-/* Start Listening button */
 .toggle-button {
   padding: 15px 30px;
-  margin-top: 30px; 
+  margin-top: 20px;
   background-color: #4b8df7;
   color: white;
   border: none;
@@ -107,7 +102,6 @@ html, body {
   transform: scale(1.1);
 }
 
-/* Recommendation box */
 .recommendation-box {
   background-color: white;
   padding: 20px;
@@ -122,7 +116,6 @@ html, body {
   margin: 0;
 }
 
-/* Text inside recommendation box */
 .specialist-text {
   font-size: 1.2rem;
   margin: 10px 0;
@@ -133,66 +126,66 @@ html, body {
   color: gray;
 }
 
-/* Code for image and text animation */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
-/* Media Queries for Tablet */
-@media (max-width: 768px) {
-  .top-section {
-    flex-direction: column;
-  }
 
-  .left-half, .right-half {
-    height: 50vh; 
-  }
-
-  .background-image {
-    height: auto; 
-  }
-
-  .overlay-text p {
-    font-size: 1.5rem; 
-  }
-
-  .overlay-text .emphasis {
-    font-size: 2.5rem; 
-  }
-
-  .toggle-button {
-    margin-top: 20px; 
-  }
+.help-section {
+  position: fixed;
+  top: 150px; 
+  left: 0;
+  height: 50px;
+  width: 50px;
+  background-color: #4b8df7;
+  color: #fff;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.5s ease, height 0.5s ease;
+  z-index: 1000;
 }
 
-/* Media Queries for Mobile */
-@media (max-width: 480px) {
-  .top-section {
-    flex-direction: column;
-  }
+.help-section.visible {
+  width: 300px;
+}
 
-  .left-half, .right-half {
-    height: 50vh; 
-  }
+.help-content {
+  display: none;
+  padding: 20px;
+  overflow-y: auto;
+  height: 100%; 
+  
+}
 
-  .background-image {
-    height: 100%; 
-  }
+.help-section.visible .help-content {
+  display: block;
+}
 
-  .overlay-text p {
-    font-size: 1rem; 
-  }
+.toggle-help {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  right: 10px; /* Position the question mark button to the right */
+  top: 10px;
+}
 
-  .overlay-text .emphasis {
-    font-size: 2rem; 
-  }
-
-  .toggle-button {
-    margin-top: 30px; 
-  }
+.help-content p {
+  margin: 0 0 10px 0;
+  line-height: 1.5;
 }

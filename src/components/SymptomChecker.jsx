@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './SymptomChecker.css'; 
-import elderlyImage from '../assets/elderly.jpeg';
 
 const SymptomChecker = () => {
-    const [recognizer, setRecognizer] = useState(null); //State to hold the recognizer object
+    const [recognizer, setRecognizer] = useState(null);
     const [classLabels, setClassLabels] = useState([]);
     const [bestPrediction, setBestPrediction] = useState(null);
-    const [listening, setListening] = useState(false); //State to track if listening is active
+    const [listening, setListening] = useState(false);
     const [lastUpdateTime, setLastUpdateTime] = useState(Date.now());
     const [debounceTimeout, setDebounceTimeout] = useState(null);
     const labelContainerRef = useRef(null);
@@ -16,7 +15,6 @@ const SymptomChecker = () => {
     const CONFIDENCE_THRESHOLD = 0.75;
     const DEBOUNCE_DELAY = 1000; // 1 second debounce
 
-    // Effect to load model scripts
     useEffect(() => {
         const loadScripts = () => {
             return new Promise((resolve, reject) => {
@@ -40,7 +38,6 @@ const SymptomChecker = () => {
             });
         };
 
-        // Function to load the model
         const loadModel = async () => {
             try {
                 await loadScripts();
@@ -66,7 +63,6 @@ const SymptomChecker = () => {
         loadModel();
     }, []);
 
-    // Toggle listening state
     const handleToggleListening = () => {
         if (recognizer) {
             if (listening) {
@@ -112,7 +108,6 @@ const SymptomChecker = () => {
         }
     };
 
-    // Effect to stop listening on component unmount
     useEffect(() => {
         return () => {
             if (recognizer) {
@@ -122,7 +117,6 @@ const SymptomChecker = () => {
         };
     }, [recognizer]);
 
-    // Toggle help section visibility
     const toggleHelp = () => {
         setIsHelpVisible(!isHelpVisible);
     };
@@ -131,7 +125,7 @@ const SymptomChecker = () => {
         <div className="symptom-checker-container">
             <div className="top-section">
                 <div className="left-half">
-                    <img src={elderlyImage} alt="Elderly person" className="background-image" />
+                    <img src="src/elderly.jpeg" alt="Elderly person" className="background-image" />
                     <div className="overlay-text">
                         <p>Tell us what's bothering</p>
                         <p className="emphasis">YOU</p>

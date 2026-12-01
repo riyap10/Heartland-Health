@@ -2,27 +2,25 @@ import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { LoadScript, GoogleMap, Marker, InfoWindow } from "@react-google-maps/api";
 import "./FacilityFinder.css";
-import searchIcon from '../assets/search.png';
+const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
 const FacilityFinder = () => {
-  const [googleMap, setGoogleMap] = useState(null); //for Google Maps
-  const [filters, setFilters] = useState({ //for specialist and distance filters
+  const [googleMap, setGoogleMap] = useState(null);
+  const [filters, setFilters] = useState({
     specialist: "health",
     distance: 0,
   });
   const [zipCode, setZipCode] = useState("");
   const [facilities, setFacilities] = useState([]);
-  const [center, setCenter] = useState({ lat: 37.7749, lng: -122.4194 }); //default maps coordinates
-  const [zoom, setZoom] = useState(14); //zoom on map
+  const [center, setCenter] = useState({ lat: 37.7749, lng: -122.4194 });
+  const [zoom, setZoom] = useState(14);
   const [selectedFacility, setSelectedFacility] = useState(null);
-  const [isHelpVisible, setIsHelpVisible] = useState(false); //for the help section
+  const [isHelpVisible, setIsHelpVisible] = useState(false); // Add state for help section
 
-  //Log facilities as they change
   useEffect(() => {
     console.log({ facilities });
   }, [facilities]);
 
-  //Handles changes to filter inputs
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
 
@@ -32,12 +30,10 @@ const FacilityFinder = () => {
     });
   };
 
-  //Handles changes to zip code input
   const handleZipCodeChange = (e) => {
     setZipCode(e.target.value);
   };
-  
-  //Handle search button click or 'enter' key press
+
   const handleSearch = async () => {
     try {
       const coordinates = await fetchCoordinates(zipCode);
@@ -50,15 +46,13 @@ const FacilityFinder = () => {
       console.error("Error in handleSearch: ", error);
     }
   };
-  
-  // Handle 'enter' key press to trigger search
+
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
       handleSearch();
     }
   };
 
-  //Fetches coordinates based on zip code (using Google Maps Geocoding API)
   const fetchCoordinates = async (zip) => {
     try {
       const response = await axios.get(
@@ -66,7 +60,7 @@ const FacilityFinder = () => {
         {
           params: {
             address: zip,
-            key: "AIzaSyBWpGQpX8OK-SQtFwpskVmfobofDs3mhdQ",
+            key: "GOOGLE_MAPS_API_KEY",
           },
         },
       );
@@ -84,7 +78,6 @@ const FacilityFinder = () => {
     }
   };
 
-  //Fetches facilities near the given coordinates (using Google Places API)
   const fetchFacilitiesByLocation = async (coordinates) => {
     try {
       const response = await axios.get(
@@ -92,9 +85,9 @@ const FacilityFinder = () => {
         {
           params: {
             location: `${coordinates.lat},${coordinates.lng}`,
-            radius: filters.distance ? filters.distance * 1609.34 : 20000, // Converts miles to meters
+            radius: filters.distance ? filters.distance * 1609.34 : 20000, // Convert miles to meters
             keyword: filters.specialist ? filters.specialist : "health",
-            key: "AIzaSyBWpGQpX8OK-SQtFwpskVmfobofDs3mhdQ",
+            key: "GOOGLE_MAPS_API_KEY",
           },
         },
       );
@@ -115,7 +108,7 @@ const FacilityFinder = () => {
       console.error("Error fetching facilities: ", error);
     }
   };
-  //Searches for facilities based on current filters (using Google Places Service)
+
   const handleFilterSearch = () => {
     const service = new window.google.maps.places.PlacesService(googleMap);
 
@@ -153,7 +146,6 @@ const FacilityFinder = () => {
     });
   };
 
-  //Toggles visibility of help section
   const toggleHelp = () => {
     setIsHelpVisible(!isHelpVisible);
   };
@@ -163,7 +155,6 @@ const FacilityFinder = () => {
       <h2 className="heading">Find a Specialist</h2>
       <div className="content-container">
         <div className="filters">
-          {/* Zip code search bar */}
           <div className="search-bar">
             <input
               type="text"
@@ -173,10 +164,9 @@ const FacilityFinder = () => {
               placeholder="Enter Zip Code"
             />
             <button onClick={handleSearch}>
-              <img src={searchIcon} alt="Search" />
+              <img src="src/search.png" alt="Search" />
             </button>
           </div>
-          {/* Specialist filter */}
           <div className="filter-item">
             <label>Specialist: </label>
             <select name="specialist" onChange={handleFilterChange}>
@@ -190,7 +180,6 @@ const FacilityFinder = () => {
               <option value="Dentist">Dentist</option>
             </select>
           </div>
-          {/* Distance filter */}
           <div className="filter-item">
             <label>Distance: </label>
             <select name="distance" onChange={handleFilterChange}>
@@ -203,10 +192,9 @@ const FacilityFinder = () => {
           </div>
           <button onClick={handleFilterSearch}>Apply Filters</button>
         </div>
-        {/* Google Maps API */}
         <div className="map-container">
           <LoadScript
-            googleMapsApiKey="AIzaSyBWpGQpX8OK-SQtFwpskVmfobofDs3mhdQ"
+            googleMapsApiKey="GOOGLE_MAPS_API_KEY"
             libraries={["places"]}
           >
             <GoogleMap
@@ -215,7 +203,6 @@ const FacilityFinder = () => {
               center={center}
               zoom={zoom}
             >
-              {/* Map markers and Info Windows */}
               {facilities.map((facility) => (
                 <Marker
                   key={facility.place_id}

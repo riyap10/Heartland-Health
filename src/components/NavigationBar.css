@@ -1,11 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap');
 
+
 * {
   font-family: "Poppins", sans-serif;
-  box-sizing: border-box; /* Added to prevent padding from affecting layout */
 }
 
-/* Navigation menu styles */
 nav ul {
   display: flex;
   list-style-type: none;
@@ -28,7 +27,6 @@ nav ul li a {
   display: block;
 }
 
-/* Navbar container styles */
 .navbar {
   display: flex;
   align-items: center; 
@@ -38,7 +36,6 @@ nav ul li a {
   margin: 0;
 }
 
-/* Logo container styles */
 .logo-container {
   flex: 0 0 auto; 
   margin-right: auto; 
@@ -49,7 +46,6 @@ nav ul li a {
   margin-left: 1vw; 
 }
 
-/* Navigation links container styles */
 .nav-links {
   display: flex;
   list-style-type: none; 
@@ -65,7 +61,6 @@ nav ul li a {
   margin-left: 0; 
 }
 
-/* Navigation link styles */
 .nav-links a {
   text-decoration: none; 
   color: white; 
@@ -76,7 +71,6 @@ nav ul li a {
   padding-bottom: 0.2vw; 
 }
 
-/* Link hover effect */
 .nav-links a:before {
   content: '';
   position: absolute;
@@ -98,80 +92,49 @@ body, html {
   padding: 0;
 }
 
-/* Hamburger menu button styles */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
+/*media queries to help with responsiveness - helps with mobile phones and tablets*/
+@media (max-width: 768px) {
+  nav ul li {
+    margin-right: 2vw;
+  }
+
+  nav ul li:last-child {
+    margin-right: 2vw;
+  }
+
+  .logo {
+    height: 9vw; 
+  }
+
+  .nav-links a {
+    padding: 2vw; 
+  }
 }
 
-.hamburger .line {
-  width: 25px;
-  height: 3px;
-  background-color: white;
-  margin: 4px 0;
-  transition: 0.3s;
-}
+@media (max-width: 480px) {
+  nav ul {
+    flex-direction: column;
+  }
 
-/* Media query for Tablet */
-@media (max-width: 1024px) {
-  .hamburger {
-    display: flex;
+  nav ul li {
+    margin-right: 0;
+    margin-bottom: 1vw;
   }
 
   .nav-links {
-    display: flex;
     flex-direction: column;
-    position: fixed; /* Changed to fixed */
-    top: 0;
-    right: 0;
-    background-color: #191b34;
-    width: 100%;
-    height: 100vh; /* Ensures it covers the full viewport height */
-    transform: translateX(100%); /* Starts off-screen */
-    transition: transform 0.3s ease;
-    z-index: 1000;
-    overflow: hidden; /* Ensures no scrolling */
-  }
-
-  .nav-links.open {
-    transform: translateX(0); /* Slides the menu into view */
   }
 
   .nav-links li {
-    margin: 0;
+    margin-left: 0;
+    margin-bottom: 1vw;
+  }
+
+  .logo {
+    height: 12vw; 
   }
 
   .nav-links a {
-    padding: 10px; 
-    display: block;
-    text-align: center;
+    padding: 3vw; 
   }
-}
-
-/* Media query for Mobile */
-@media (max-width: 768px) {
-  .hamburger .line {
-    width: 20px;
-    height: 2px;
-    margin-right: 2px;
-  }
-
-  .navbar {
-    padding: 2vw;
-  }
-
-  .nav-links a {
-    padding: 15px; 
-  }
-}
-
-/* Ensures body does not scroll when menu is open */
-body.menu-open {
-  overflow: hidden; /* Prevents scrolling */
 }

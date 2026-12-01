@@ -4,7 +4,6 @@ import './Resources.css';
 const ResourceSection = ({ title, description, links }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  // Toggle function for opening/closing section
   const toggleOpen = () => {
     setIsOpen(!isOpen);
   };
@@ -15,7 +14,6 @@ const ResourceSection = ({ title, description, links }) => {
         <h3>{title}</h3>
         <span className="arrow">{isOpen ? '▲' : '▼'}</span>
       </div>
-      {/* Content displayed when section is open */}
       {isOpen && (
         <div className="resource-content">
           <p>{description}</p>
@@ -35,7 +33,6 @@ const ResourceSection = ({ title, description, links }) => {
 };
 
 const Resources = () => {
-  // Data for resources
   const resourceData = [
     {
       title: 'Telehealth Services',
