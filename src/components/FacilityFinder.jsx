@@ -60,7 +60,7 @@ const FacilityFinder = () => {
         {
           params: {
             address: zip,
-            key: "GOOGLE_MAPS_API_KEY",
+            key: GOOGLE_MAPS_API_KEY,
           },
         },
       );
@@ -87,7 +87,7 @@ const FacilityFinder = () => {
             location: `${coordinates.lat},${coordinates.lng}`,
             radius: filters.distance ? filters.distance * 1609.34 : 20000, // Convert miles to meters
             keyword: filters.specialist ? filters.specialist : "health",
-            key: "GOOGLE_MAPS_API_KEY",
+            key: GOOGLE_MAPS_API_KEY,
           },
         },
       );
@@ -194,7 +194,7 @@ const FacilityFinder = () => {
         </div>
         <div className="map-container">
           <LoadScript
-            googleMapsApiKey="GOOGLE_MAPS_API_KEY"
+            googleMapsApiKey={GOOGLE_MAPS_API_KEY}
             libraries={["places"]}
           >
             <GoogleMap
