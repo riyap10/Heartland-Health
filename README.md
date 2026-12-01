@@ -4,10 +4,6 @@
 
 Heartland Health is a web app that helps people in rural communities find the right medical care close to home. Users describe their symptoms out loud, and the app suggests what kind of specialist they need and where the nearest one is.
 
-![Heartland Health screenshot](docs/screenshot.png)
-
-<!-- Live demo: add a link here once the site is deployed -->
-
 ## Why I built it
 
 Many rural families live far from specialists and have limited health or tech literacy. A common pattern is driving hours to the city for an appointment, only to be told at the first visit that they need to see someone else. Heartland Health is designed to shorten that path by pointing people to the right type of care on the first try, without requiring them to know medical terms or type long descriptions.
